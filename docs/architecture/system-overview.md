@@ -38,6 +38,7 @@ Status: proposed baseline for milestone M1. Diagrams: [diagrams.md](diagrams.md)
 apps/api/src/researchos/
   core/        settings, database, errors, logging, telemetry, auth dependencies
   modules/
+    health/       liveness and readiness probes (operational, no domain data)
     identity/     users, token validation, membership policy
     workspaces/   workspaces, members, roles
     documents/    documents, versions, storage references, upload flow
@@ -77,7 +78,7 @@ Strong consistency between documents, chunks, evidence, claims and reports matte
 - Pagination: cursor-based with server-enforced maximum page size.
 - Rate limits: per user and per workspace on uploads, imports, runs and search.
 - Request IDs: accepted from a trusted header or generated, propagated to logs, traces and Celery headers.
-- Health: `/healthz` liveness and `/readyz` readiness (database and Redis).
+- Health: `/healthz` liveness and `/readyz` readiness (database and Redis). Both are unauthenticated and return only fixed status values, never connection details. `/readyz` returns 503 with the same body shape when a dependency is unavailable.
 - Authorization: every workspace route depends on the workspace access dependency. See [auth-and-authorization.md](auth-and-authorization.md).
 
 ### Core endpoint groups (planned)

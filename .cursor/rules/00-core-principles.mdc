@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Core principles
 
-ResearchOS is a provenance-first research platform, not a chatbot. The repository is currently in the foundation phase: docs and config only. Do not implement features the roadmap has not scheduled (`docs/development/roadmap.md`).
+ResearchOS is a provenance-first research platform, not a chatbot. The repository is currently in the application foundation phase: API and web skeletons plus the local stack exist, and no domain feature does. Do not implement features the roadmap has not scheduled (`docs/development/roadmap.md`).
 
 ## Always
 

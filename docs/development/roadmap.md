@@ -111,8 +111,8 @@ Exit: staging soak test; pen-test findings addressed; runbooks written.
 | 5 | Embedding provider, model and dimensions | M4 | |
 | 6 | Row-level security timing | M2 or M10 | ADR-0007 |
 | 7 | Import-boundary enforcement tool | M1 | Avoid dependency unless it pays off |
-| 8 | OpenAPI-to-TypeScript generator | M1 | Smallest viable tool |
-| 9 | Python and Node tooling (`uv`, `pnpm` proposed) | M1 | |
+| 8 | OpenAPI-to-TypeScript generator | M1 | Decided: `openapi-typescript` with `openapi-fetch` ([ADR-0014](../decisions/ADR-0014-application-foundation-toolchain.md)) |
+| 9 | Python and Node tooling (`uv`, `pnpm` proposed) | M1 | Decided: `uv` and `pnpm` ([ADR-0014](../decisions/ADR-0014-application-foundation-toolchain.md)) |
 | 10 | Object storage adapter for GCS: native versus S3 interoperability | M3 | |
 | 11 | Terraform versus alternatives | M10 | |
 | 12 | Langfuse hosting and data residency | M5 | |

@@ -19,3 +19,4 @@ Statuses: `Proposed`, `Accepted`, `Superseded by ADR-NNNN`, `Rejected`. During t
 | [0011](ADR-0011-direct-to-storage-uploads.md) | Direct-to-storage uploads | Accepted |
 | [0012](ADR-0012-observability-otel-langfuse.md) | OpenTelemetry for system telemetry, Langfuse for LLM telemetry | Accepted |
 | [0013](ADR-0013-persisted-events-sse.md) | Persisted run events streamed over SSE | Accepted |
+| [0014](ADR-0014-application-foundation-toolchain.md) | Application foundation toolchain and dependencies | Accepted |

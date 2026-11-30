@@ -1,0 +1,8 @@
+packages:
+  - apps/web
+  - packages/shared-types
+
+ignoredBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver

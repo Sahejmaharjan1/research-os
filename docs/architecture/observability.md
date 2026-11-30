@@ -25,6 +25,14 @@ Status: proposed. Tools: OpenTelemetry for system telemetry, Langfuse for LLM te
 - Every run has `run_id`; it is the Langfuse session id and a span attribute on all graph work. `research_runs.langfuse_trace_id` stores the link.
 - Standard attributes on spans and logs: `workspace_id`, `user_id` (hashed in external telemetry if required), `run_id`, `node`, `prompt_version`, `provider`, `model`, `embedding_model_id`.
 
+## Implemented in the application foundation
+
+- API logs are JSON lines on stdout built with the standard library. Each line carries `timestamp`, `level`, `logger`, `event`, `service`, `environment`, the bound context (`request_id`, later `workspace_id` and `run_id`) and event-specific ids.
+- A request-context middleware accepts `X-Request-ID` only when it matches `[A-Za-z0-9._-]{8,64}`, otherwise generates one, returns it in the response header and in problem details, and logs one `request.completed` line per request with method, path without query string, status and duration.
+- Extra log fields whose names contain `password`, `secret`, `token`, `authorization`, `api_key`, `cookie` or `signature` are redacted.
+- Readiness failures log the dependency name and the exception class, never the exception message.
+- OpenTelemetry, Langfuse and Celery propagation are not implemented yet.
+
 ## Instrumentation points
 
 - FastAPI, SQLAlchemy, Redis and Celery through OpenTelemetry instrumentation libraries, kept to what is needed.

@@ -1,0 +1,18 @@
+{
+  "name": "researchos",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "web:dev": "pnpm --filter @researchos/web dev",
+    "web:build": "pnpm --filter @researchos/web build",
+    "web:lint": "pnpm --filter @researchos/web lint",
+    "web:typecheck": "pnpm --filter @researchos/web typecheck",
+    "web:test": "pnpm --filter @researchos/web test",
+    "contract:export": "cd apps/api && uv run python -m researchos.scripts.export_openapi > ../../packages/shared-types/openapi.json",
+    "contract:generate": "pnpm contract:export && pnpm --filter @researchos/shared-types generate",
+    "contract:check": "pnpm contract:generate && git diff --exit-code -- packages/shared-types"
+  }
+}

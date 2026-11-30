@@ -34,3 +34,5 @@ tmp/
 !*.tfvars.example
 
 evaluation/experiments/**/raw/
+
+next-env.d.ts

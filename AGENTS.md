@@ -6,7 +6,7 @@ Instructions for any AI coding agent working in ResearchOS. Human contributors s
 
 ResearchOS is an AI research intelligence platform. Users upload documents or import web pages into **workspaces**, ask research questions, and receive reports whose every claim is traceable to original evidence. It is **not** a chatbot. The product's value is verifiable, provenance-preserving research.
 
-Current phase: **foundation only**. Documentation and configuration exist; application code does not. Do not invent implementation that the roadmap (`docs/development/roadmap.md`) has not scheduled.
+Current phase: **application foundation**. The API skeleton (settings, logging, errors, health, database, migrations), the web shell, the generated contract types and the local Docker Compose stack exist. No domain feature exists yet (identity, workspaces, documents, retrieval, citations, agents). Do not invent implementation that the roadmap (`docs/development/roadmap.md`) has not scheduled.
 
 ## Repository map
 
