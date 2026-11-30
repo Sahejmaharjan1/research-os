@@ -1,0 +1,14 @@
+---
+description: Rules for editing architecture docs, ADRs and development docs.
+globs: docs/**,AGENTS.md,README.md,CONTRIBUTING.md
+alwaysApply: false
+---
+
+# Documentation rules
+
+- `docs/architecture` is the source of truth for design. Update it in the same change as the behavior it describes.
+- ADRs live in `docs/decisions/ADR-NNNN-title.md`, numbered sequentially, from `ADR-0000-template.md`. Never rewrite an accepted ADR; supersede it with a new one and update the old one's status line.
+- Mermaid diagrams must render on GitHub: no custom themes, no HTML labels, quote labels containing punctuation.
+- Documents state decisions and reasons. Mark anything unresolved as an open decision and list it in `docs/development/roadmap.md`.
+- Do not describe features as implemented until they are. Use "planned" or "proposed" wording where applicable.
+- Keep documents specific to ResearchOS. Remove generic advice.

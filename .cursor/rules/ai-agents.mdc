@@ -1,0 +1,37 @@
+---
+description: AI, agent, retrieval and verification rules. Applies to LLM, agents, retrieval, citations, ingestion, memory and evaluation code.
+globs: apps/api/src/researchos/modules/llm/**,apps/api/src/researchos/modules/agents/**,apps/api/src/researchos/modules/retrieval/**,apps/api/src/researchos/modules/citations/**,apps/api/src/researchos/modules/ingestion/**,apps/api/src/researchos/modules/memory/**,apps/api/src/researchos/modules/web/**,evaluation/**
+alwaysApply: false
+---
+
+# AI rules
+
+Read the matching skills: `langgraph-orchestration`, `rag-pipeline`, `citation-verification`, `document-ingestion`, `evaluation`, `security`. Architecture references: `docs/architecture/multi-agent-workflow.md`, `rag-pipeline.md`, `evidence-and-citations.md`, `memory.md`, `web-research.md`.
+
+## Providers
+
+- All model calls go through the `LLMProvider` port in `modules/llm`. Adapters for OpenAI, Anthropic and Gemini live there and nowhere else.
+- Callers request a capability role (`planner`, `extractor`, `verifier`, `writer`, `embedder`, `reranker`), never a vendor model name. Role to model mapping is configuration.
+- Structured output is validated against a Pydantic schema. Validation failure triggers a bounded retry, then a typed error.
+- Every call records provider, model, token counts, latency, cost estimate and trace id.
+
+## Agents and graphs
+
+- One agent, one responsibility, one typed input and output. Agents are nodes in a LangGraph graph with explicit state defined as Pydantic models.
+- State carries ids and small structured values, never full document text. `workspace_id` and `user_id` are immutable in state.
+- Routing is deterministic code over state. LLMs may produce data that routing inspects, but they do not choose arbitrary next nodes.
+- Every graph has budgets: max steps, max LLM calls, max tokens, max cost, wall-clock timeout. Exceeding a budget ends the run with a typed partial result.
+- Tools are workspace-scoped, typed, and least-privilege. Tools that read untrusted content cannot be combined with tools that write or fetch.
+- Verifier and writer are separate nodes. Generation never self-certifies its own citations.
+
+## Retrieval and evidence
+
+- Retrieval is hybrid (dense plus sparse), fused with reciprocal rank fusion, then reranked. Workspace and document filters apply in SQL before ranking.
+- Embedding rows store model id and dimension. Never mix embeddings from different models in one comparison.
+- Context passed to models labels each passage with an evidence handle. The model cites handles; the system resolves them.
+- A claim without verified evidence is dropped, downgraded to an explicitly labeled inference, or reported as unsupported. It is never rendered as cited.
+
+## Evaluation
+
+- Changes to chunking, embeddings, fusion, reranking, prompts or verification require an evaluation run recorded under `evaluation/experiments/` and a comparison to the baseline.
+- Unit and integration tests use a deterministic fake provider. Live-provider tests are opt-in and never required for CI.

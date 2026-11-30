@@ -1,0 +1,23 @@
+---
+description: Backend rules for the FastAPI modular monolith. Applies to apps/api.
+globs: apps/api/**
+alwaysApply: false
+---
+
+# Backend rules
+
+Read `.agents/skills/fastapi-backend/SKILL.md` first. Add `security`, `testing`, and the domain skill (`rag-pipeline`, `document-ingestion`, `citation-verification`, `langgraph-orchestration`) as relevant.
+
+- Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.x typed style, Alembic. Run `mypy --strict`.
+- Layering inside a module: `router` calls `service`, `service` calls `repository`. Routers contain no business logic and no SQL. Repositories contain no business rules.
+- Modules expose a service interface and Pydantic schemas. Do not import another module's repository or ORM models.
+- Every repository method takes `workspace_id` unless the table is explicitly global.
+- Workspace routes depend on the workspace access dependency. Roles are enforced in services, not only in routers.
+- Request and response bodies are Pydantic models. Errors use RFC 9457 problem details with stable machine-readable `code` values.
+- Schema changes go through Alembic migrations reviewed for lock impact and reversibility. Never edit an applied migration.
+- Long or retryable work runs in Celery tasks that take ids only, are idempotent, and re-check workspace membership of the referenced rows.
+- Use async SQLAlchemy sessions with one session per request or task. Never share sessions across tasks.
+- Configuration comes from a typed settings object. No `os.environ` reads outside it.
+- Structured logging with `request_id`, `workspace_id`, `run_id` fields. Never log content or secrets.
+- Tests use real PostgreSQL with pgvector, not SQLite.
+- Do not add comments to generated code.

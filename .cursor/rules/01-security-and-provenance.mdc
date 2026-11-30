@@ -1,0 +1,34 @@
+---
+description: Security, authorization and provenance invariants. Always applied.
+alwaysApply: true
+---
+
+# Security and provenance invariants
+
+Full reference: `docs/architecture/security-and-threat-model.md`. Skill: `.agents/skills/security/SKILL.md`.
+
+## Authorization
+
+- Routes under `/api/v1/workspaces/{workspace_id}/...` must depend on the workspace access dependency that resolves membership and role. Do not read `workspace_id` from a request body to authorize.
+- Repositories take `workspace_id` as a required argument. A query that can return rows without a `workspace_id` predicate is a bug unless the table is explicitly global (`users`, `embedding_models`).
+- Agent tools receive `workspace_id` and `user_id` from the run context injected by the runtime. They must never appear in a tool's model-visible argument schema.
+- Celery task payloads carry ids only (`workspace_id`, `run_id`, `document_id`). Tasks re-verify existence and workspace match before acting.
+- Cache keys, object storage keys and vector filters include `workspace_id`.
+
+## Untrusted content
+
+- Parsed documents, fetched web pages, search snippets and tool results are placed in clearly delimited data sections of prompts, never in system instructions.
+- Agents that read untrusted content have no tools with side effects beyond workspace-scoped, budgeted retrieval. Web fetching goes through the SSRF-hardened fetcher only.
+- Render untrusted text in the UI as plain text or sanitized markdown. No raw HTML, no remote images, no auto-loaded external resources.
+- Validate uploads by magic bytes and size, never by extension or client content type.
+
+## Provenance
+
+- Every chunk stores `document_version_id`, character offsets in the normalized text, and page range where applicable.
+- Every claim links to evidence rows. Every evidence row stores `chunk_id`, quote text, and quote offsets.
+- Quotes in evidence must be verifiable as substrings of the stored chunk text after whitespace normalization.
+
+## Secrets and logging
+
+- Secrets come from environment or secret manager only. Never log, trace or prompt-include API keys, tokens or signed URLs.
+- Log ids, not content. Document content in traces is off by default and gated by configuration.

@@ -1,0 +1,28 @@
+---
+description: How to discover and use ResearchOS specialist skills in .agents/skills. Always applied.
+alwaysApply: true
+---
+
+# Skills discovery
+
+Specialist skills are in `.agents/skills/<name>/SKILL.md`. Do not assume they are auto-loaded. Before working in a domain, read the matching `SKILL.md` in full, then follow its guidelines and definition of done.
+
+| Working on | Read |
+|---|---|
+| Modules, boundaries, ADRs | `.agents/skills/architecture/SKILL.md` |
+| FastAPI routers, services, repositories, Alembic, Celery | `.agents/skills/fastapi-backend/SKILL.md` |
+| Next.js pages, components, API client, streaming UI | `.agents/skills/nextjs-frontend/SKILL.md` |
+| LangGraph state, nodes, tools, budgets | `.agents/skills/langgraph-orchestration/SKILL.md` |
+| Chunking, embeddings, hybrid retrieval, reranking | `.agents/skills/rag-pipeline/SKILL.md` |
+| Uploads, parsing, normalization, web import | `.agents/skills/document-ingestion/SKILL.md` |
+| Claims, evidence, verification, citation rendering | `.agents/skills/citation-verification/SKILL.md` |
+| Datasets, metrics, experiments | `.agents/skills/evaluation/SKILL.md` |
+| Any tests, fixtures, fakes, CI | `.agents/skills/testing/SKILL.md` |
+| AuthN/Z, file handling, URL fetching, prompts, secrets | `.agents/skills/security/SKILL.md` |
+
+Rules of use:
+
+- Tasks usually span several skills. Read all that apply.
+- If a skill conflicts with an architecture doc, the architecture doc wins; flag the conflict and propose a fix to the skill.
+- If a user attaches a skill with `@.agents/skills/<name>/SKILL.md`, treat it as authoritative for that task.
+- When you finish, check your work against each applied skill's Definition of done.

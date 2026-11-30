@@ -1,0 +1,21 @@
+---
+description: Frontend rules for the Next.js app. Applies to apps/web and shared types.
+globs: apps/web/**,packages/shared-types/**
+alwaysApply: false
+---
+
+# Frontend rules
+
+Read `.agents/skills/nextjs-frontend/SKILL.md` first. Add `.agents/skills/citation-verification/SKILL.md` when touching citation or evidence UI, and `.agents/skills/security/SKILL.md` when rendering untrusted content.
+
+- Next.js App Router, TypeScript `strict`, Tailwind, shadcn/ui. No other component libraries without an ADR.
+- The web app never connects to PostgreSQL, Redis, object storage credentials or LLM providers. All data flows through the API.
+- API types come from `packages/shared-types`. Never hand-write a type that mirrors an API schema, and never edit generated files.
+- Use server components for reads that need no interactivity. Use client components for streaming runs, uploads and interactive citation viewers.
+- Run progress uses the SSE client in `lib/sse` with `Last-Event-ID` resume. Do not poll in tight loops.
+- Render model and document text through the shared safe markdown component: no raw HTML, no remote images, links open with `rel="noopener noreferrer"`.
+- Citations render from structured evidence objects returned by the API. Never parse citation markers out of free text on the client to invent sources.
+- Every async view has loading, empty, error and permission-denied states.
+- Accessibility: keyboard reachable controls, labeled inputs, focus management in dialogs, sufficient contrast.
+- Environment: only `NEXT_PUBLIC_*` values reach the browser, and none are secrets.
+- Do not add comments to generated code.

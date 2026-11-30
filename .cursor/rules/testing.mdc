@@ -1,0 +1,19 @@
+---
+description: Testing rules. Applies to test files in api and web.
+globs: apps/api/tests/**,apps/web/**/*.test.ts,apps/web/**/*.test.tsx,apps/web/e2e/**
+alwaysApply: false
+---
+
+# Testing rules
+
+Read `.agents/skills/testing/SKILL.md` and `docs/development/testing-strategy.md`.
+
+- Use a deterministic fake `LLMProvider`, fake embedder and fake reranker for all non-live tests.
+- Integration tests run against real PostgreSQL with pgvector. SQLite is not acceptable.
+- Every endpoint that touches workspace data has an authorization matrix test: anonymous, non-member, viewer, editor, owner, and a member of a different workspace.
+- Every new background task has an idempotency test (run twice, same result) and a wrong-workspace test.
+- Tests assert behavior and contracts, not private implementation details.
+- No sleeps for synchronization. Use explicit events, polling with timeouts, or deterministic task execution.
+- Tests must be independent and runnable in any order.
+- Frontend tests cover loading, empty, error and denied states, and citation rendering from structured evidence.
+- Do not add comments to generated code, including tests. Use descriptive test names.
